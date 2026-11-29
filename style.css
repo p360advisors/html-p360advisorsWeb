@@ -64,9 +64,16 @@ details[open] summary::after{content:"−"}
 summary strong{font-size:1.15rem}
 summary span{color:var(--muted)}
 details[open]{background:var(--paper);padding-bottom:1.15rem}
+.price-list{margin:0 0 1.4rem}
+.price-list>div{padding:.7rem 0;border-top:1px solid var(--line)}
+.price-list dt{display:flex;justify-content:space-between;gap:.25rem 1rem;flex-wrap:wrap;font-weight:700}
+.price-list dt strong{color:var(--teal)}
+.price-list dd{margin:.2rem 0 0;color:var(--muted)}
 .audience{background:var(--paper)}
 .audience .split>div+div{border-left:3px solid #639288;padding:1.3rem 0 1.3rem 1.65rem}
 .about{grid-template-columns:.65fr 1.35fr}
+.leadership-profile{padding-top:0}
+.leadership-profile>div{grid-column:-2/-1}
 .founder{min-height:16rem;display:grid;place-items:center;background:radial-gradient(circle,#234c53,#102b34 67%);color:#fff}
 .founder span{font-size:clamp(4rem,9vw,7rem);letter-spacing:-.1em;font-weight:750}
 .founder strong{color:var(--gold)}
