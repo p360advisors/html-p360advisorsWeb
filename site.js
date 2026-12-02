@@ -19,13 +19,14 @@ if (form) {
  let sending = false;
  form.addEventListener('submit', async event => {
   event.preventDefault(); if (sending) return;
-  sending = true; form.setAttribute('aria-busy','true'); status.textContent = 'Sending your request…';
+  sending = true; status.textContent = 'Sending your request…';
   try {
-   const response = await fetch(form.action, {method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-   const result = await response.json();
-   if (!response.ok || !result.ok) throw new Error(result.message || 'Unable to send your request.');
-   form.reset(); status.textContent = result.message;
+   const data = new FormData(form);
+   data.set('subject', String(data.get('interest')));
+   const response = await fetch(form.action, {method:'POST',body:data,headers:{Accept:'application/json'}});
+   if (!response.ok) throw new Error('Submission failed');
+   form.reset(); status.textContent = 'Thank you for contacting P360 Strategic Advisors. Your request has been submitted. We look forward to speaking with you.';
   } catch (error) { status.textContent = 'Your request could not be confirmed. Please try again or use Email us. Your entries have been retained.'; }
-  finally { sending = false; form.removeAttribute('aria-busy'); }
+  finally { sending = false;  }
  });
 }
